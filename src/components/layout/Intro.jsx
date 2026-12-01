@@ -160,7 +160,7 @@ export default function Intro() {
           0%
         </span>
       </div>
-      <p className="eyebrow mt-4 text-mute">Charging up · Uttarpara</p>
+      <p className="eyebrow mt-4 text-mute">Charging up</p>
     </div>
   );
 }
