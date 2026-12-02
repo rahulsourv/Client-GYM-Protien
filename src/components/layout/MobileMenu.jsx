@@ -46,6 +46,7 @@ export default function MobileMenu() {
   const primary = [
     { href: "/categories", label: "Categories" },
     { href: "/shop", label: "Products" },
+    { href: "/wholesale", label: "Wholesale" },
     { href: "/contact", label: "Contact" },
     { href: "/verified", label: "Verified", highlight: true },
     { href: "/about", label: "About" },

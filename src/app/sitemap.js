@@ -8,6 +8,7 @@ export default function sitemap() {
     { url: `${BASE}/shop`, priority: 0.9 },
     { url: `${BASE}/categories`, priority: 0.9 },
     { url: `${BASE}/verified`, priority: 0.8 },
+    { url: `${BASE}/wholesale`, priority: 0.8 },
     { url: `${BASE}/about` },
     { url: `${BASE}/contact` },
     ...collectionSlugs().map((s) => ({ url: `${BASE}/collections/${s}`, priority: 0.8 })),

@@ -13,6 +13,7 @@ import { useShop } from "@/store/shop";
 const links = [
   { href: "/categories", label: "Categories", match: ["/collections"] },
   { href: "/shop", label: "Products", match: ["/products"] },
+  { href: "/wholesale", label: "Wholesale" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -89,34 +90,34 @@ export default function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-lime focus:px-4 focus:py-2 focus:text-ink">
         Skip to content
       </a>
-      <nav aria-label="Primary" className="shell flex h-[4.5rem] items-center justify-between gap-3 md:h-24 md:gap-6">
+      <nav aria-label="Primary" className="shell flex h-[4.5rem] items-center justify-between gap-3 md:h-24 md:gap-6 lg:gap-3 xl:gap-6">
         <Link href="/" className="shrink-0 text-[1rem] text-warm sm:text-[1.15rem] md:text-[1.35rem]" aria-label="HV Nutrition — home">
           <Wordmark />
         </Link>
 
-        <ul className="hidden items-center gap-2 lg:flex">
+        <ul className="hidden items-center gap-0 lg:flex xl:gap-2">
           {links.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
                 aria-current={active(l) ? "page" : undefined}
-                className="group relative block px-5 py-3 font-mono text-[0.95rem] font-medium uppercase tracking-[0.08em] text-warm transition-colors hover:text-lime aria-[current=page]:text-lime"
+                className="group relative block px-2.5 py-3 font-mono text-[0.8rem] font-medium xl:px-5 xl:text-[0.95rem] uppercase tracking-[0.08em] text-warm transition-colors hover:text-lime aria-[current=page]:text-lime"
               >
                 {l.label}
                 <span
                   aria-hidden
-                  className={`absolute inset-x-5 bottom-1.5 h-0.5 origin-left bg-lime transition-transform duration-500 ease-[var(--ease-out-expo)] ${
+                  className={`absolute inset-x-2.5 bottom-1.5 xl:inset-x-5 h-0.5 origin-left bg-lime transition-transform duration-500 ease-[var(--ease-out-expo)] ${
                     active(l) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
               </Link>
             </li>
           ))}
-          <li className="ml-2">
+          <li className="ml-1 xl:ml-2">
             <Link
               href="/verified"
               aria-current={under("/verified") ? "page" : undefined}
-              className="group relative flex items-center gap-2 overflow-hidden bg-lime px-5 py-3 font-mono text-[0.95rem] font-bold uppercase tracking-[0.08em] text-ink shadow-[0_0_24px_-6px_var(--color-lime)] transition-shadow hover:shadow-[0_0_34px_-4px_var(--color-lime)]"
+              className="group relative flex items-center gap-2 overflow-hidden bg-lime px-3 py-3 font-mono text-[0.8rem] xl:px-5 xl:text-[0.95rem] font-bold uppercase tracking-[0.08em] text-ink shadow-[0_0_24px_-6px_var(--color-lime)] transition-shadow hover:shadow-[0_0_34px_-4px_var(--color-lime)]"
             >
               <ShieldCheck className="size-5" aria-hidden />
               Verified
@@ -145,11 +146,11 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex h-11 items-center gap-2.5 px-2 text-warm transition-colors hover:border-lime hover:text-lime xs:px-3 md:border md:border-line md:px-4"
+            className="flex h-11 items-center gap-2.5 px-2 text-warm transition-colors hover:border-lime hover:text-lime xs:px-3 md:border md:border-line md:px-4 lg:px-3 xl:px-4"
             aria-label="Search products"
           >
             <Search className="size-5" aria-hidden />
-            <span className="hidden font-mono text-[0.9rem] uppercase tracking-[0.08em] md:inline">Search</span>
+            <span className="hidden font-mono text-[0.9rem] uppercase tracking-[0.08em] md:inline lg:hidden xl:inline">Search</span>
             <kbd className="hidden border border-line px-1.5 py-0.5 font-mono text-[0.7rem] text-mute xl:inline">/</kbd>
           </button>
           <ThemeToggle className="max-sm:hidden" />

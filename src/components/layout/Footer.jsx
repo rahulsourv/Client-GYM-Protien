@@ -6,6 +6,7 @@ import Wordmark from "@/components/ui/Wordmark";
 import FssaiBadge from "@/components/ui/FssaiBadge";
 
 const help = [
+  { href: "/wholesale", label: "Wholesale / bulk" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/info/shipping", label: "Shipping" },

@@ -347,3 +347,52 @@ html[data-theme="light"] .font-mono.text-lime {
     transform: translateX(100%);
   }
 }
+
+/* ───────────── Wholesale page (/wholesale) ───────────── */
+/* Endless ticker: the track holds the list twice, so -50% loops seamlessly. */
+@keyframes ws-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ws-marquee {
+  animation: ws-marquee 32s linear infinite;
+}
+.ws-marquee-wrap:hover .ws-marquee {
+  animation-play-state: paused;
+}
+/* Bulk bags bob gently, as if just set down. */
+@keyframes ws-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.6deg);
+  }
+}
+.ws-float {
+  animation: ws-float 6s ease-in-out infinite;
+}
+/* Soft amber glow that breathes behind the bags. */
+@keyframes ws-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+.ws-glow {
+  animation: ws-glow 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-marquee,
+  .ws-float,
+  .ws-glow {
+    animation: none;
+  }
+}
