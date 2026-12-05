@@ -168,7 +168,6 @@ export default function Hero() {
             </div>
           ))}
           </dl>
-          <p className="eyebrow mt-2 leading-relaxed text-mute/70">As printed on the pack · Chocolate · 1kg</p>
         </div>
       </div>
 

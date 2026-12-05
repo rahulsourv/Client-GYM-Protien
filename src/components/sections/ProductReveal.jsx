@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { hvWhey } from "@/lib/catalog";
@@ -68,7 +67,6 @@ export default function ProductReveal() {
       });
 
       tl.to(q("[data-tub]"), { rotation: 3, scale: 0.96, duration: 1.2, ease: "sine.inOut" }, 2.4)
-        .fromTo(q("[data-caption]"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 2.9)
         .to({}, { duration: 0.4 }); // short hold before release
     },
     { scope: root }
@@ -121,12 +119,6 @@ export default function ProductReveal() {
         ))}
       </ul>
 
-      <p data-caption className="absolute inset-x-0 bottom-6 z-20 text-center opacity-100 motion-safe:opacity-0">
-        <span className="eyebrow text-mute">Figures as printed on the HV pack · </span>
-        <Link href={`/products/${p.slug}`} className="eyebrow text-warm underline decoration-lime underline-offset-4 hover:text-lime">
-          See the product
-        </Link>
-      </p>
     </section>
   );
 }

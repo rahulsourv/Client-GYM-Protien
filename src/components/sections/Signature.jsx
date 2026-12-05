@@ -102,9 +102,6 @@ export default function Signature() {
             {p.description.map((d, i) => (
               <p key={i} data-in className={i > 0 ? "hidden md:block" : undefined}>{d}</p>
             ))}
-            <div data-in>
-              <Placeholder>Description is a draft</Placeholder>
-            </div>
           </div>
 
           <dl className="relative mt-5 grid grid-cols-3 md:mt-8 lg:mt-6">
@@ -120,7 +117,6 @@ export default function Signature() {
               </div>
             ))}
           </dl>
-          <p data-in className="eyebrow mt-2 text-mute/70">As printed on the pack</p>
 
           <div className="mt-5 flex flex-col gap-4 md:mt-8 md:gap-5 lg:mt-6 lg:gap-4">
             <div data-in className="flex flex-wrap items-end justify-between gap-4">

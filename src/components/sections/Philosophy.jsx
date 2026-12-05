@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import Placeholder from "@/components/ui/Placeholder";
 
 // DRAFT brand statement — not an official HV Nutrition philosophy. Edit freely.
 const statement = "The work doesn’t stop at the gym. It’s in what you eat, when you sleep, and what you put in the shaker.";
@@ -154,9 +153,6 @@ export default function Philosophy() {
       {/* Top strip */}
       <div className="shell absolute inset-x-0 top-20 z-20 flex items-center justify-between gap-4 md:top-24">
         <span className="eyebrow text-obsidian/60">(08) Philosophy</span>
-        <span className="hidden md:block">
-          <Placeholder className="text-obsidian/60">Draft copy — edit in Philosophy.jsx</Placeholder>
-        </span>
       </div>
 
       {/* Layer 2 — the shaker, centred */}
