@@ -142,8 +142,13 @@ export default function Signature() {
               <LinkButton href={`/products/${p.slug}`} className="xs:flex-1">
                 View details
               </LinkButton>
-              <LinkButton href={store.phoneHref} variant="ghost" arrow={false} className="xs:flex-1">
-                Call to order
+              <LinkButton
+                href={`mailto:${store.email}?subject=${encodeURIComponent(`Order enquiry: ${p.name}`)}`}
+                variant="ghost"
+                arrow={false}
+                className="xs:flex-1"
+              >
+                Email to buy
               </LinkButton>
             </div>
           </div>

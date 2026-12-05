@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Phone, Mail, MapPin, Plus } from "lucide-react";
+import { Phone, Mail, Plus } from "lucide-react";
 import { useGSAP } from "@/lib/gsap";
 import { setupReveals } from "@/components/motion/reveal";
 import ProductHero from "./ProductHero";
@@ -30,7 +30,6 @@ export default function ProductView({ product: p }) {
   const enquiry = `mailto:${store.email}?subject=${encodeURIComponent(`Enquiry: ${title}`)}&body=${encodeURIComponent(
     `Hi HV Nutrition,\n\nI'd like to buy: ${title} (${formatPrice(p.price)}).\nIs it available?\n\nName:\nPhone:\n`
   )}`;
-  const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${store.name}, ${store.address}`)}`;
 
   // Mobile sticky bar appears once the "how to buy" box scrolls away.
   useEffect(() => {
@@ -180,13 +179,12 @@ export default function ProductView({ product: p }) {
             </Block>
 
             <Block id="buying" title="How to buy">
-              <div className="grid gap-px border border-line bg-line sm:grid-cols-3">
-                <Contact icon={Phone} label="Call" value={store.phone} href={store.phoneHref} />
-                <Contact icon={Mail} label="Email" value={store.email} href={enquiry} />
-                <Contact icon={MapPin} label="Visit" value={store.address} href={directions} external />
+              <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
+                <Contact icon={Mail} label="Email to buy" value={store.email} href={enquiry} />
+                <Contact icon={Phone} label={store.phoneLabel} value={store.phone} href={store.phoneHref} />
               </div>
               <p className="mt-4 max-w-2xl text-[0.95rem] font-medium leading-relaxed text-warm/85">
-                There’s no online checkout — prices are shown so you know what to expect.{store.shippingNote && ` ${store.shippingNote}`}
+                There’s no online checkout — email us the product and quantity and we’ll confirm your order. Pan India delivery.{store.shippingNote && ` ${store.shippingNote}`}
               </p>
             </Block>
           </div>
@@ -210,10 +208,10 @@ export default function ProductView({ product: p }) {
               </p>
             </div>
             <a
-              href={store.phoneHref}
+              href={enquiry}
               className="press flex h-12 items-center gap-2 bg-gold px-5 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink"
             >
-              <Phone className="fx-ring size-4" aria-hidden /> Call
+              <Mail className="fx-ring size-4" aria-hidden /> Email to buy
             </a>
           </motion.div>
         )}

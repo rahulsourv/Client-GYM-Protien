@@ -20,11 +20,11 @@ const SITE_URL = "https://hvnutrition.in";
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "HV Nutrition — Whey Protein & Sports Nutrition, Uttarpara",
+    default: "HV Nutrition — Whey Protein & Sports Nutrition, Gujarat",
     template: "%s — HV Nutrition",
   },
   description:
-    "HV Nutrition is a sports nutrition store from Uttarpara, Hooghly (FSSAI registered). Shop HV Nutrition Whey Protein.",
+    "HV Nutrition is a sports nutrition brand from Gujarat (FSSAI registered). Shop HV Nutrition Whey Protein.",
   openGraph: {
     type: "website",
     siteName: "HV Nutrition",

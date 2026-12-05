@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { store } from "@/data/catalog";
 import { wholesale } from "@/data/wholesale";
 
 const products = ["Whey Concentrate", "Whey Isolate", "Hydrolyzed Whey", "Creapure® Creatine"];
@@ -47,8 +46,8 @@ export default function WholesaleEnquiry() {
     const text = encodeURIComponent(message());
     const url =
       via === "whatsapp"
-        ? `https://wa.me/${store.phoneHref.replace(/\D/g, "")}?text=${text}`
-        : `mailto:${store.email}?subject=${encodeURIComponent("Wholesale enquiry")}&body=${text}`;
+        ? `https://wa.me/${wholesale.contact.whatsapp}?text=${text}`
+        : `mailto:${wholesale.contact.email}?subject=${encodeURIComponent("Wholesale enquiry")}&body=${text}`;
     window.open(url, via === "whatsapp" ? "_blank" : "_self", "noopener");
   }
 

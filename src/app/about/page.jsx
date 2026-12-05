@@ -1,6 +1,7 @@
 import Image from "next/image";
 import PageHeader from "@/components/layout/PageHeader";
-import Placeholder from "@/components/ui/Placeholder";
+import StoryPillars from "@/components/sections/StoryPillars";
+import { storyIntro } from "@/data/story";
 import { LinkButton } from "@/components/ui/Button";
 import { store } from "@/data/catalog";
 import FssaiBadge from "@/components/ui/FssaiBadge";
@@ -8,7 +9,7 @@ import { brands } from "@/lib/catalog";
 
 export const metadata = {
   title: "About HV Nutrition",
-  description: `${store.legalName} (HV Nutrition) is a sports nutrition store in ${store.city}, ${store.region}, run by ${store.founder}. FSSAI Reg. No. ${store.fssai.number}.`,
+  description: `${store.legalName} (HV Nutrition) — sports nutrition from ${store.city}: our own whey, trusted brands and imported raw whey & creatine in bulk. Pan India delivery. FSSAI Reg. No. ${store.fssai.number}.`,
   alternates: { canonical: "/about" },
 };
 
@@ -18,31 +19,51 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         lines={["Our Story"]}
-        description="A sports nutrition store with its own whey — and the experience to tell you what’s worth buying."
+        description="Sports nutrition with its own whey, imported raw material and Pan India delivery — retail and wholesale."
         crumbs={[{ label: "About" }]}
       />
 
       <section className="shell grid gap-12 pb-24 md:grid-cols-12" aria-labelledby="founder">
-        <div className="grain relative aspect-[4/5] overflow-hidden bg-graphite md:col-span-5">
-          <Image src="/assets/HV Nutrition Whey Protein Tub.png" alt="HV Nutrition Whey Protein tub" fill sizes="(min-width:768px) 40vw, 100vw" className="object-contain p-[12%]" />
+        <div className="grain relative aspect-[4/5] overflow-hidden border border-line bg-graphite md:col-span-5">
+          <Image
+            src="/assets/wholesale/warehouse.png"
+            alt="Pallets of HV Nutrition 25 kg whey protein sacks in a warehouse"
+            fill
+            sizes="(min-width:768px) 40vw, 100vw"
+            className="object-cover object-[58%_center]"
+          />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
+          <span className="eyebrow absolute bottom-4 left-4 text-[#f3f2ed]/80">Bulk stock · 25 kg sacks</span>
         </div>
         <div className="flex flex-col gap-8 md:col-span-6 md:col-start-7">
           <h2 id="founder" className="display text-6xl md:text-7xl">
-            {store.founder}
-            <span className="mt-2 block text-2xl text-mute">Founder & owner</span>
+            {store.name}
+            <span className="mt-2 block text-2xl text-mute">Sports nutrition · Retail &amp; wholesale</span>
           </h2>
           <div className="flex flex-col gap-4 text-[1.02rem] leading-relaxed text-soft/85">
+            {storyIntro.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
             <p>
-              HV Nutrition is the trading name of {store.legalName}, run by {store.founder} from {store.city}, {store.region}.
-              We’re dedicated to helping people reach their health and fitness goals.
+              HV Nutrition is the trading name of {store.legalName}, from {store.city}. We’re dedicated to helping people reach
+              their health and fitness goals.
             </p>
             <p>
               We provide genuine supplements and guidance to support muscle growth, performance, recovery and overall wellness —
               so every customer can train harder, recover well and reach their potential.
             </p>
-            <Placeholder>Owner to add founder bio & years of experience</Placeholder>
           </div>
           <FssaiBadge />
+        </div>
+      </section>
+
+      <section className="border-t border-line py-20" aria-labelledby="how">
+        <div className="shell flex flex-col gap-10">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <h2 id="how" className="display text-6xl md:text-7xl">How we work</h2>
+            <p className="max-w-sm text-sm text-mute">From imported raw material to your door — the four things that make HV Nutrition what it is.</p>
+          </div>
+          <StoryPillars className="lg:grid-cols-4" />
         </div>
       </section>
 
@@ -62,11 +83,10 @@ export default function AboutPage() {
 
       <section className="shell flex flex-col items-start gap-6 py-24" aria-labelledby="values">
         <h2 id="values" className="eyebrow text-mute">What we stand for</h2>
-        <p className="display max-w-5xl text-5xl md:text-7xl">Honest products. Straight answers. A tub we’d use ourselves.</p>
-        <Placeholder>Draft values statement — edit in app/about/page.jsx</Placeholder>
+        <p className="display max-w-5xl text-5xl md:text-7xl">Honest products. Straight answers. Nothing we wouldn’t use ourselves.</p>
         <div className="flex flex-col gap-3 xs:flex-row">
           <LinkButton href="/shop">Visit the shop</LinkButton>
-          <LinkButton href="/contact" variant="ghost">Contact us</LinkButton>
+          <LinkButton href="/wholesale" variant="ghost">Buy wholesale</LinkButton>
         </div>
       </section>
     </>

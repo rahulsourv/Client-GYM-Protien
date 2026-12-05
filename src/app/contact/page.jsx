@@ -4,13 +4,13 @@ import { store } from "@/data/catalog";
 
 export const metadata = {
   title: "Contact",
-  description: `Contact HV Nutrition in Uttarpara — ${store.phone}, ${store.email}.`,
+  description: `Contact HV Nutrition, ${store.city} — ${store.phoneLabel.toLowerCase()}: ${store.phone}, ${store.email}.`,
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   const rows = [
-    { k: "Phone", v: <a href={store.phoneHref} className="hover:text-lime">{store.phone}</a>, note: store.founder },
+    { k: store.phoneLabel, v: <a href={store.phoneHref} className="hover:text-lime">{store.phone}</a> },
     { k: "Email", v: <a href={`mailto:${store.email}`} className="break-all hover:text-lime">{store.email}</a> },
     { k: "Address", v: store.address },
   ];
@@ -35,7 +35,7 @@ export default function ContactPage() {
           ))}
         </dl>
         <div className="mt-12 flex flex-col gap-3 xs:flex-row">
-          <LinkButton href={store.phoneHref}>Call now</LinkButton>
+          <LinkButton href={store.phoneHref}>Register a complaint</LinkButton>
           <LinkButton href={`mailto:${store.email}`} variant="ghost">Send an email</LinkButton>
         </div>
       </section>

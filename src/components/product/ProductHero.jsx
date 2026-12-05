@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Mail, Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import VariantPicker from "./VariantPicker";
 import { isPhoto, PHOTO_BG } from "./ProductImage";
 import FssaiBadge from "@/components/ui/FssaiBadge";
@@ -143,19 +143,18 @@ export default function ProductHero({ product: p, brand, category, onSelectVaria
 
           <div ref={buyRef} className="mt-6 flex max-w-md flex-col gap-3">
             <a
-              href={store.phoneHref}
+              href={enquiry}
               className="press flex h-14 items-center justify-center gap-2 bg-gold font-mono text-[0.78rem] font-medium uppercase tracking-[0.14em] text-ink hover:bg-warm hover:text-obsidian"
             >
-              <Phone className="fx-ring size-4" aria-hidden /> Call to order
-            </a>
-            <a
-              href={enquiry}
-              className="press flex h-14 items-center justify-center gap-2 border border-warm/25 font-mono text-[0.78rem] font-medium uppercase tracking-[0.14em] text-warm hover:border-warm hover:bg-warm hover:text-obsidian"
-            >
-              <Mail className="fx-ring size-4" aria-hidden /> Email enquiry
+              <Mail className="fx-ring size-4" aria-hidden /> Email to buy
             </a>
             <p className="text-xs leading-relaxed text-mute">
-              No online checkout: call or email to order, or pick it up at our {store.city} store. {store.phone}
+              No online checkout — email us to order. Pan India delivery.
+              <br />
+              {store.phoneLabel}:{" "}
+              <a href={store.phoneHref} className="text-warm/85 hover:text-lime">
+                {store.phone}
+              </a>
             </p>
           </div>
 

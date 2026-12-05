@@ -202,7 +202,7 @@ export default function AuthScreen({ signup = false, busy, error, notice, checki
           <ul className="shell grid grid-cols-3 divide-x divide-line/60 py-4 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute">
             <li className="pr-4">FSSAI registered</li>
             <li className="px-4">Verify every pack</li>
-            <li className="pl-4">Made in Uttarpara</li>
+            <li className="pl-4">Made in Gujarat</li>
           </ul>
         </div>
       </div>

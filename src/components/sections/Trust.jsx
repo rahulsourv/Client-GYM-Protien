@@ -4,14 +4,18 @@ import { useRef } from "react";
 import { useGSAP } from "@/lib/gsap";
 import { setupReveals } from "@/components/motion/reveal";
 import Lines from "@/components/motion/Lines";
-import Placeholder from "@/components/ui/Placeholder";
+import { Mail, Phone, Truck } from "lucide-react";
+import { LinkButton } from "@/components/ui/Button";
 import { store } from "@/data/catalog";
 import FssaiBadge from "@/components/ui/FssaiBadge";
+import SourceFlags from "@/components/ui/SourceFlags";
 
-/**
- * 09 — Trust. Only what the current site actually states; everything else is
- * an explicit placeholder for the owner to fill in.
- */
+const link = "text-warm underline decoration-lime underline-offset-4 transition-colors hover:text-lime";
+const buyHref = `mailto:${store.email}?subject=${encodeURIComponent("Order enquiry")}&body=${encodeURIComponent(
+  "Hi HV Nutrition,\n\nI'd like to buy:\nProduct:\nQuantity:\n\nName:\nPhone:\nDelivery address (city, PIN):\n"
+)}`;
+
+/** 09 — Trust. Straight answers to what people ask before they buy. */
 const rows = [
   {
     k: "FSSAI registered",
@@ -20,35 +24,54 @@ const rows = [
   },
   {
     k: "Shipping",
-    v: "Delivery areas, rates and timelines from our Uttarpara store.",
-    extra: <Placeholder>Owner to provide shipping terms</Placeholder>,
+    v: "We deliver Pan India — order from anywhere in the country and we’ll ship it to your door.",
+    extra: (
+      <span className="inline-flex items-center gap-2 bg-lime px-3 py-1.5 font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink">
+        <Truck className="size-4" aria-hidden /> Pan India delivery
+      </span>
+    ),
   },
   {
     k: "Talk to a person",
-    v: (
-      <>
-        Call <a href={store.phoneHref} className="text-warm underline decoration-lime underline-offset-4 hover:text-lime">{store.phone}</a> or
-        email <a href={`mailto:${store.email}`} className="break-all text-warm underline decoration-lime underline-offset-4 hover:text-lime">{store.email}</a>.
-      </>
+    v: "A real team on the other end — reach us directly.",
+    extra: (
+      <div className="grid w-full max-w-xl gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        <ContactTile icon={Phone} label={store.phoneLabel} value={store.phone} href={store.phoneHref} />
+        <ContactTile icon={Mail} label="Email" value={store.email} href={`mailto:${store.email}`} />
+      </div>
     ),
-    note: `Run by ${store.founder}.`,
   },
   {
     k: "Product sourcing",
-    v: "For questions about HV Nutrition Whey Protein or its packaging, contact HV Nutrition.",
-    extra: <Placeholder>Owner to provide sourcing statement</Placeholder>,
+    v: "Only imported raw material goes into what we sell — no Chinese product, ever.",
+    extra: <SourceFlags />,
   },
   {
     k: "How to buy",
-    v: "We don’t take orders or payments online. Every product here shows its price — call, email or visit the store to buy.",
-    extra: <Placeholder>Owner to provide return policy</Placeholder>,
-  },
-  {
-    k: "Visit",
-    v: store.address,
-    note: "Address as registered with FSSAI.",
+    v: (
+      <>
+        Email to buy. We don’t take payments online — every product shows its price, so just email us the product and quantity at{" "}
+        <a href={buyHref} className={`break-all ${link}`}>{store.email}</a> and we’ll confirm your order.
+      </>
+    ),
+    extra: (
+      <LinkButton href={buyHref} arrow>
+        Email to buy
+      </LinkButton>
+    ),
   },
 ];
+
+function ContactTile({ icon: Icon, label, value, href }) {
+  return (
+    <a href={href} className="group flex flex-col gap-2 bg-obsidian p-5 transition-colors hover:bg-graphite">
+      <span className="eyebrow flex items-center gap-2 text-mute">
+        <Icon className="size-4 text-lime" aria-hidden /> {label}
+      </span>
+      <span className={`text-[1.05rem] text-warm transition-colors group-hover:text-lime ${value.includes("@") ? "break-all" : "whitespace-nowrap"}`}>{value}</span>
+    </a>
+  );
+}
 
 export default function Trust() {
   const root = useRef(null);

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useShop } from "@/store/shop";
@@ -18,6 +18,7 @@ export default function MobileMenu() {
   const { menuOpen, setMenuOpen } = useShop();
   const { session, updateSession } = useAccount();
   const router = useRouter();
+  const pathname = usePathname();
   const categories = useNavCategories();
 
   async function logout() {
@@ -124,9 +125,11 @@ export default function MobileMenu() {
               ))}
             </motion.div>
           </nav>
-          <div className="shell flex flex-col gap-1 py-8 font-mono text-xs text-mute">
-            <a href={`mailto:${store.email}`} className="break-all">{store.email}</a>
-          </div>
+          {!pathname?.startsWith("/wholesale") && (
+            <div className="shell flex flex-col gap-1 py-8 font-mono text-xs text-mute">
+              <a href={`mailto:${store.email}`} className="break-all">{store.email}</a>
+            </div>
+          )}
         </motion.div>
       )}
     </AnimatePresence>

@@ -1,14 +1,43 @@
-/**
- * Wholesale / bulk supply details shown on /wholesale.
- * Source: client brief (Dec 2026). Items marked PLACEHOLDER still need the owner to confirm.
- */
+import { store } from "@/data/catalog";
+
+/** Wholesale / bulk supply details shown on /wholesale. */
 export const wholesale = {
   minOrderKg: 25,
   form: "Raw / unflavoured bulk powder",
-  // PLACEHOLDER — the brief says "Gurgaon address"; full street address not yet provided.
-  office: { label: "Corporate office", city: "Gurgaon, Haryana", address: null },
-  production: { label: "Production house", city: "Gujarat", address: null },
+  supplier: { label: "Supplier", city: "Gujarat" },
+  // Where enquiries from the form are sent (not shown on the page).
+  // Swap in a dedicated wholesale number / email here when there is one.
+  contact: { whatsapp: store.phoneHref.replace(/\D/g, ""), email: store.email },
 };
+
+/** "Where we operate" — how a bulk order moves from source to buyer. */
+export const wholesaleOperations = [
+  {
+    label: "Sourced from",
+    value: "USA · NZ · Germany",
+    text: "Every lot is imported raw material — nothing is sourced from China.",
+    flags: true,
+    tags: [],
+  },
+  {
+    label: "Supplier",
+    value: "Gujarat",
+    text: "Every bulk order is handled from our supplier’s production house in Gujarat — stock is received and packed here.",
+    tags: ["Production house"],
+  },
+  {
+    label: "Packed as",
+    value: "25 kg sacks",
+    text: "Raw, unflavoured powder in 25 kg bulk sacks — ready for repacking, blending or your own label.",
+    tags: ["Raw", "Unflavoured", "Bulk"],
+  },
+  {
+    label: "Dispatched",
+    value: "Pan India",
+    text: "We ship bulk orders to any city in India. Delivery time and freight are confirmed with your quote.",
+    tags: ["All states"],
+  },
+];
 
 export const wholesaleImages = {
   hero: { src: "/assets/wholesale/warehouse.png", alt: "Pallets of 25 kg HV Nutrition whey protein sacks stacked in a warehouse" },
@@ -27,7 +56,6 @@ export const wholesaleProducts = [
       { name: "Whey Isolate", tag: "WPI" },
       { name: "Hydrolyzed Whey", tag: "WPH" },
     ],
-    // From the brief: "97, 98, 100, 85" — confirm what each figure refers to (purity / protein %).
     specs: ["85", "97", "98", "100"],
   },
   {
@@ -45,5 +73,5 @@ export const wholesalePromises = [
   { k: "No Chinese product", v: "Every lot is imported from the USA, New Zealand or Germany — never sourced from China." },
   { k: `Minimum ${wholesale.minOrderKg} kg`, v: "Wholesale orders start at 25 kg per product. Larger volumes priced on request." },
   { k: "Raw bulk powder", v: "Supplied raw and unflavoured — ready for repacking, blending or your own label." },
-  { k: "Gurgaon · Gujarat", v: "Corporate office in Gurgaon with our production house in Gujarat." },
+  { k: "Supplied from Gujarat", v: "Bulk orders are packed and dispatched by our supplier in Gujarat." },
 ];

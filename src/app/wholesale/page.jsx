@@ -1,12 +1,10 @@
 import Image from "next/image";
 import PageHeader from "@/components/layout/PageHeader";
-import Placeholder from "@/components/ui/Placeholder";
-import { LinkButton } from "@/components/ui/Button";
 import Lines from "@/components/motion/Lines";
+import SourceFlags from "@/components/ui/SourceFlags";
 import WholesaleMotion from "@/components/wholesale/WholesaleMotion";
 import WholesaleEnquiry from "@/components/wholesale/WholesaleEnquiry";
-import { store } from "@/data/catalog";
-import { wholesale, wholesaleImages, wholesaleProducts, wholesalePromises } from "@/data/wholesale";
+import { wholesale, wholesaleImages, wholesaleOperations, wholesaleProducts, wholesalePromises } from "@/data/wholesale";
 
 export const metadata = {
   title: "Wholesale — Bulk Whey & Creapure Creatine",
@@ -145,7 +143,6 @@ export default function WholesalePage() {
                       <span key={s} className="border border-line px-4 py-2 font-mono text-sm text-warm transition-colors duration-300 hover:border-lime hover:bg-lime hover:text-ink">{s}</span>
                     ))}
                   </div>
-                  <Placeholder>Confirm what 85 / 97 / 98 / 100 refer to</Placeholder>
                 </div>
               )}
 
@@ -161,7 +158,14 @@ export default function WholesalePage() {
       <section className="border-t border-line bg-charcoal py-20" aria-labelledby="ws-locations">
         <div className="shell grid gap-10 md:grid-cols-12">
           <div className="flex flex-col gap-8 md:col-span-4">
-            <Lines as="h2" id="ws-locations" className="display text-6xl md:text-7xl" lines={["Where we", "operate"]} />
+            <div>
+              <p className="eyebrow text-mute">Supply chain</p>
+              <Lines as="h2" id="ws-locations" className="display mt-4 text-6xl md:text-7xl" lines={["Where we", "operate"]} />
+            </div>
+            <p data-reveal="fade" className="max-w-sm text-[0.95rem] leading-relaxed text-soft/80">
+              Imported raw material comes into our {wholesale.supplier.city} production house, is packed into bulk sacks and ships
+              out across India.
+            </p>
             <div data-reveal="clip" className="grain relative aspect-[4/3] overflow-hidden border border-line bg-graphite">
               <Image
                 src={wholesaleImages.production.src}
@@ -173,21 +177,45 @@ export default function WholesalePage() {
               />
             </div>
           </div>
-          <dl className="md:col-span-8">
-            {[wholesale.office, wholesale.production].map((l) => (
-              <div key={l.label} className="ws-stagger grid gap-2 border-b border-line py-6 md:grid-cols-[220px_1fr]">
-                <dt className="eyebrow pt-2 text-mute">{l.label}</dt>
-                <dd>
-                  <span className="display block text-4xl md:text-5xl">{l.city}</span>
-                  {l.address ? (
-                    <span className="mt-2 block text-sm text-soft/75">{l.address}</span>
-                  ) : (
-                    <Placeholder className="mt-3">Full address to be added</Placeholder>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className="flex flex-col md:col-span-8">
+            {/* Route: source → Gujarat → India */}
+            <div className="ws-stagger mb-6 flex items-center gap-3 border border-line bg-obsidian/60 px-4 py-4 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-warm sm:gap-4 sm:px-6">
+              <span>USA · NZ · DE</span>
+              <span aria-hidden className="relative h-px flex-1 bg-line">
+                <span data-reveal="rule" className="absolute inset-0 bg-lime" />
+              </span>
+              <span className="bg-lime px-2 py-1 font-bold text-ink">{wholesale.supplier.city}</span>
+              <span aria-hidden className="relative h-px flex-1 bg-line">
+                <span data-reveal="rule" data-reveal-delay="0.4" className="absolute inset-0 bg-lime" />
+              </span>
+              <span>Pan India</span>
+            </div>
+
+            <ol className="border-t border-line">
+              {wholesaleOperations.map((o, i) => (
+                <li key={o.label} className="ws-stagger grid gap-3 border-b border-line py-6 md:grid-cols-[56px_200px_1fr] md:gap-6 md:py-8">
+                  <span className="font-mono text-xs text-mute">{String(i + 1).padStart(2, "0")}</span>
+                  <div className="flex flex-col gap-2">
+                    <span className="eyebrow text-mute">{o.label}</span>
+                    <span className={`display text-3xl md:text-4xl ${o.label === "Supplier" ? "text-lime" : ""}`}>{o.value}</span>
+                  </div>
+                  <div className="flex flex-col items-start gap-3">
+                    <p className="text-[0.95rem] leading-relaxed text-soft/80">{o.text}</p>
+                    {o.flags && <SourceFlags />}
+                    {o.tags.length > 0 && (
+                    <ul className="flex flex-wrap gap-2">
+                      {o.tags.map((t) => (
+                        <li key={t} className="border border-line px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-warm">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -199,13 +227,6 @@ export default function WholesalePage() {
           <p className="max-w-sm text-[0.95rem] leading-relaxed text-soft/80">
             Tell us the grade and quantity you need. We’ll reply with current pricing, availability and delivery to your city.
           </p>
-          <div className="flex flex-col gap-1 text-sm">
-            <a href={store.phoneHref} className="text-warm hover:text-lime">{store.phone}</a>
-            <a href={`mailto:${store.email}`} className="break-all text-warm hover:text-lime">{store.email}</a>
-          </div>
-          <div>
-            <LinkButton href={store.phoneHref} variant="ghost">Call the team</LinkButton>
-          </div>
         </div>
         <div className="md:col-span-7">
           <div data-reveal="fade" data-reveal-delay="0.15">

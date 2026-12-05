@@ -38,9 +38,7 @@ export default function VerifiedView() {
 
   const details = [
     ["Registered business", store.legalName],
-    ["Food business operator", store.founder],
     ["Kind of business", fssai.kind],
-    ["Premises", store.address],
     ["Issued on", fssai.issuedOn],
     ["Valid until", fssai.validUntil],
     ["Registering authority", fssai.authority],
@@ -71,8 +69,7 @@ export default function VerifiedView() {
                 ))}
               </p>
               <p className="mt-5 max-w-xl text-[0.98rem] leading-relaxed text-soft/80">
-                HV Nutrition is the trading name of {store.legalName}, registered under the FSS Act, 2006 as a food {fssai.kind.toLowerCase()} in{" "}
-                {store.city}, {store.region}.
+                HV Nutrition is the trading name of {store.legalName}, registered under the FSS Act, 2006 as a food {fssai.kind.toLowerCase()}.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <LinkButton href={fssai.pdf} target="_blank" rel="noopener noreferrer" arrow={false}>
@@ -135,7 +132,7 @@ export default function VerifiedView() {
           {[
             ["Open FoSCoS", "Go to the FSSAI Food Safety Compliance System at foscos.fssai.gov.in."],
             ["Search the number", `Look up registration number ${fssai.number}.`],
-            ["Match the details", `It should show ${store.legalName}, ${store.city}, valid until ${fssai.validUntil}.`],
+            ["Match the details", `It should show ${store.legalName}, valid until ${fssai.validUntil}.`],
           ].map(([t, d], i) => (
             <li key={t} data-reveal="fade" className="flex flex-col gap-4 bg-obsidian p-6 md:p-8">
               <span className="display text-6xl text-lime">{String(i + 1).padStart(2, "0")}</span>
@@ -157,7 +154,7 @@ export default function VerifiedView() {
             <Placeholder>Owner to provide sourcing & authenticity statement</Placeholder>
             <VerificationForm />
             <a href={store.phoneHref} className="mt-2 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-warm underline decoration-lime underline-offset-4 hover:text-lime">
-              <Phone className="size-4" aria-hidden /> Questions? Call {store.phone}
+              <Phone className="size-4" aria-hidden /> {store.phoneLabel}: {store.phone}
             </a>
           </div>
         </div>

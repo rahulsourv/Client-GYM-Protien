@@ -26,14 +26,10 @@ const jsonLd = {
   email: store.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: store.street,
-    addressLocality: store.city,
-    addressRegion: "West Bengal",
-    postalCode: store.postcode,
+    addressRegion: "Gujarat",
     addressCountry: "IN",
   },
   identifier: { "@type": "PropertyValue", propertyID: "FSSAI Registration Number", value: store.fssai.number },
-  founder: { "@type": "Person", name: store.founder },
 };
 
 export default function Home() {

@@ -44,7 +44,7 @@ export const brands = [
     own: true,
     tagline: "Our own formula.",
     description:
-      "HV Nutrition’s house line, from High Voltage Nutrition in Uttarpara, Hooghly.",
+      "HV Nutrition’s house line, from High Voltage Nutrition in Gujarat.",
   },
 ];
 
@@ -122,20 +122,19 @@ export const store = {
   name: "HV Nutrition",
   // Name, owner and address as printed on the FSSAI registration certificate.
   legalName: "High Voltage Nutrition",
-  founder: "Suvodip Ghosh",
-  city: "Uttarpara",
-  region: "Hooghly, West Bengal",
-  street: "7/1, Drubesh Chatterjee Lane, Uttarpara",
-  postcode: "712258",
-  address: "7/1, Drubesh Chatterjee Lane, Uttarpara, Hooghly, West Bengal 712258",
+  city: "Gujarat",
+  region: "India",
+  address: "Gujarat, India",
   // From hvnutrition.in/contact-us — confirm these are still current.
   phone: "+91 97486 45839",
   phoneHref: "tel:+919748645839",
+  // The phone number is shown on the site as the customer complaint line.
+  phoneLabel: "Customer complaint",
   email: "hvnutritionservices@hvnutrition.in",
   // PLACEHOLDER — years of experience for the current owner not yet provided.
   yearsInNutrition: null,
   yearsInBodybuilding: null,
-  // PLACEHOLDER — shipping terms for the Uttarpara store not yet provided.
+  // PLACEHOLDER — shipping terms not yet provided.
   shippingNote: null,
   fssai: {
     number: "22826093000182",

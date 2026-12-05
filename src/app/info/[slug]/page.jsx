@@ -47,9 +47,10 @@ export default async function InfoPage({ params }) {
           <Placeholder>Policy not yet provided</Placeholder>
           <p className="text-soft/80">This page will cover: {page.body}</p>
           <p className="text-sm text-mute">
-            Until it’s published, contact the store at{" "}
-            <a href={store.phoneHref} className="text-warm underline decoration-lime underline-offset-4">{store.phone}</a> or{" "}
-            <a href={`mailto:${store.email}`} className="break-all text-warm underline decoration-lime underline-offset-4">{store.email}</a>.
+            Until it’s published, email{" "}
+
+            <a href={`mailto:${store.email}`} className="break-all text-warm underline decoration-lime underline-offset-4">{store.email}</a>. {store.phoneLabel}:{" "}
+            <a href={store.phoneHref} className="text-warm underline decoration-lime underline-offset-4">{store.phone}</a>.
           </p>
         </div>
       </section>
