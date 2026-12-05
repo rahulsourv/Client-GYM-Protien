@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useShop } from "@/store/shop";
@@ -11,6 +11,7 @@ import { useNavCategories } from "@/lib/navCategories";
 import { store } from "@/data/catalog";
 import { lockScroll, unlockScroll } from "@/lib/lenis";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import HideOn from "@/components/layout/HideOn";
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -18,7 +19,6 @@ export default function MobileMenu() {
   const { menuOpen, setMenuOpen } = useShop();
   const { session, updateSession } = useAccount();
   const router = useRouter();
-  const pathname = usePathname();
   const categories = useNavCategories();
 
   async function logout() {
@@ -125,11 +125,11 @@ export default function MobileMenu() {
               ))}
             </motion.div>
           </nav>
-          {!pathname?.startsWith("/wholesale") && (
+          <HideOn paths={["/wholesale"]}>
             <div className="shell flex flex-col gap-1 py-8 font-mono text-xs text-mute">
               <a href={`mailto:${store.email}`} className="break-all">{store.email}</a>
             </div>
-          )}
+          </HideOn>
         </motion.div>
       )}
     </AnimatePresence>
