@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { ShieldCheck, FileText, ExternalLink, Phone } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { setupReveals } from "@/components/motion/reveal";
-import Placeholder from "@/components/ui/Placeholder";
 import { LinkButton } from "@/components/ui/Button";
 import { store } from "@/data/catalog";
 import { VerificationForm } from "@/components/verified/ProductVerification";
@@ -149,9 +148,9 @@ export default function VerifiedView() {
           </div>
           <div className="flex flex-col items-start gap-4 md:col-span-7">
             <p className="text-sm leading-relaxed text-soft/80">
-              For questions about HV Nutrition Whey Protein or its packaging, contact HV Nutrition.
+              Our raw material is imported — whey from the USA and New Zealand, Creapure® creatine from Germany. No Chinese
+              product. For questions about a product or its packaging, contact us.
             </p>
-            <Placeholder>Owner to provide sourcing & authenticity statement</Placeholder>
             <VerificationForm />
             <a href={store.phoneHref} className="mt-2 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-warm underline decoration-lime underline-offset-4 hover:text-lime">
               <Phone className="size-4" aria-hidden /> {store.phoneLabel}: {store.phone}

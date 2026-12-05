@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { setupReveals } from "@/components/motion/reveal";
-import Placeholder from "@/components/ui/Placeholder";
 import { LinkButton } from "@/components/ui/Button";
 import { hvWhey, formatPrice, availabilityLabel } from "@/lib/catalog";
 import { store } from "@/data/catalog";
@@ -131,7 +130,6 @@ export default function Signature() {
                 <p className="display text-4xl tabular-nums md:text-5xl lg:text-[clamp(2.25rem,3vw,3rem)]">
                   From ₹<span data-count={p.price}>{formatPrice(p.price).replace(/[^\d,]/g, "")}</span>
                 </p>
-                <Placeholder className="mt-1">Price to be confirmed</Placeholder>
               </div>
             </div>
             <div data-in className="flex flex-col gap-3 xs:flex-row">

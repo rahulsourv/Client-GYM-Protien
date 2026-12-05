@@ -121,5 +121,5 @@ export function filterProducts(list, f = {}) {
 export const availabilityLabel = {
   in_stock: "In stock",
   out_of_stock: "Out of stock",
-  unconfirmed: "Availability to be confirmed",
+  unconfirmed: "Email to check stock",
 };

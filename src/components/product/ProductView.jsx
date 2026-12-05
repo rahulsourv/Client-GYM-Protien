@@ -7,7 +7,6 @@ import { Phone, Mail, Plus } from "lucide-react";
 import { useGSAP } from "@/lib/gsap";
 import { setupReveals } from "@/components/motion/reveal";
 import ProductHero from "./ProductHero";
-import Placeholder from "@/components/ui/Placeholder";
 import { formatPrice, getBrand, getCategory, getVariants, availabilityLabel } from "@/lib/catalog";
 import { store } from "@/data/catalog";
 
@@ -25,7 +24,6 @@ export default function ProductView({ product: p }) {
   const brand = p.brandInfo ?? getBrand(p.brand);
   const category = p.categoryInfo ?? getCategory(p.category);
   const variants = getVariants(p);
-  const isPlaceholder = (f) => p.placeholderFields.includes(f);
   const title = [brand.name, p.name, p.flavour, p.size].filter(Boolean).join(" ");
   const enquiry = `mailto:${store.email}?subject=${encodeURIComponent(`Enquiry: ${title}`)}&body=${encodeURIComponent(
     `Hi HV Nutrition,\n\nI'd like to buy: ${title} (${formatPrice(p.price)}).\nIs it available?\n\nName:\nPhone:\n`
@@ -47,7 +45,7 @@ export default function ProductView({ product: p }) {
     ["Flavour", p.flavour],
     ["Size", p.size],
     ["Servings", p.servings && `${p.servings}`],
-    ["Price", `${brand.own && p.price != null ? "From " : ""}${formatPrice(p.price)}${isPlaceholder("price") ? " (to be confirmed)" : ""}`],
+    ["Price", `${brand.own && p.price != null ? "From " : ""}${formatPrice(p.price)}`],
     ["Listed MRP", p.listedMrp && formatPrice(p.listedMrp)],
     ["Availability", availabilityLabel[p.availability]],
     ["Other options", variants.length > 1 && `${variants.length} ${new Set(variants.map((v) => v.flavour)).size > 1 ? "flavours / sizes" : "sizes"}`],
@@ -117,8 +115,7 @@ export default function ProductView({ product: p }) {
           <div className="flex flex-col border-t border-line lg:col-span-8 lg:gap-16 lg:border-t-0">
             <Block id="overview" title="Overview" defaultOpen>
               <div className="flex max-w-2xl flex-col gap-4 text-[1.05rem] font-medium leading-relaxed text-warm/90">
-                {p.description.length ? p.description.map((d, k) => <p key={k}>{d}</p>) : <p>A description for this product hasn’t been published yet.</p>}
-                {isPlaceholder("description") && <Placeholder className="self-start">Draft description</Placeholder>}
+                {p.description.length ? p.description.map((d, k) => <p key={k}>{d}</p>) : <p>Email us for full details about this product.</p>}
               </div>
             </Block>
 
@@ -161,21 +158,19 @@ export default function ProductView({ product: p }) {
                       </div>
                     ))}
                   </dl>
-                  <p className="mt-3 text-xs text-mute">As printed on the pack. The full nutrition panel and ingredient list will be added here.</p>
+                  <p className="mt-3 text-xs text-mute">Per serving. See the label on the pack for the full nutrition panel and ingredients.</p>
                 </>
               ) : (
                 <p className="max-w-2xl text-[0.95rem] font-medium leading-relaxed text-warm/85">
-                  The full nutrition panel and ingredient list haven’t been published for this listing yet. Please refer to the label on the product.
+                  See the label on the product for the full nutrition panel and ingredient list.
                 </p>
               )}
-              {!p.nutrition && !p.labelStats?.length && <Placeholder className="mt-4">Owner to add label data</Placeholder>}
             </Block>
 
             <Block id="usage" title="How to use">
               <p className="max-w-2xl text-[0.95rem] font-medium leading-relaxed text-warm/85">
                 {p.usage ?? "Follow the directions printed on the product label. If you have a medical condition, are pregnant or take medication, check with a doctor first."}
               </p>
-              {!p.usage && <Placeholder className="mt-4">Owner to add usage directions</Placeholder>}
             </Block>
 
             <Block id="buying" title="How to buy">

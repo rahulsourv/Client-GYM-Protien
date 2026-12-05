@@ -1,21 +1,36 @@
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/layout/PageHeader";
-import Placeholder from "@/components/ui/Placeholder";
 import { store } from "@/data/catalog";
 
-/**
- * Policy pages. The current site publishes none of these, so each is a
- * clearly-marked placeholder. Replace `body` with the store's real policy.
- */
+/** Help pages — short answers built only from how the store actually works. */
 const pages = {
   shipping: {
     title: "Shipping",
-    known: [store.shippingNote].filter(Boolean),
-    body: "Delivery areas, rates, dispatch times and courier partners.",
+    body: [
+      "We deliver Pan India.",
+      "Email us your order with your delivery city and PIN code, and we’ll reply with the delivery charge and when it will ship.",
+    ],
   },
-  returns: { title: "Returns", known: [], body: "Return window, condition requirements, refunds and how to start a return." },
-  privacy: { title: "Privacy policy", known: [], body: "What personal data is collected, why, how it’s stored and customers’ rights." },
-  terms: { title: "Terms", known: [], body: "Terms of sale and use of the website." },
+  returns: {
+    title: "Returns",
+    body: [
+      "Problem with an order? Email us with your order details and a photo of the product, or call our customer complaint line — we’ll help sort it out.",
+    ],
+  },
+  privacy: {
+    title: "Privacy policy",
+    body: [
+      "We use the details you send us — such as your name, phone number, email and delivery address — to reply to you and handle your order.",
+      "To ask about the information we hold for you, or to have it removed, email us.",
+    ],
+  },
+  terms: {
+    title: "Terms",
+    body: [
+      "Prices on this website are in Indian rupees (INR).",
+      "There is no online payment. Orders are placed by email, and our team replies to confirm your order, price and delivery.",
+    ],
+  },
 };
 
 export function generateStaticParams() {
@@ -35,22 +50,19 @@ export default async function InfoPage({ params }) {
     <>
       <PageHeader eyebrow="Help" lines={[page.title]} crumbs={[{ label: page.title }]} />
       <section className="shell max-w-3xl pb-28">
-        {page.known.length > 0 && (
-          <div className="mb-10 border-l-2 border-lime pl-5">
-            {page.known.map((k) => (
-              <p key={k} className="text-lg">{k}</p>
-            ))}
-            <p className="mt-2 text-xs text-mute">As stated on hvnutrition.in.</p>
-          </div>
-        )}
-        <div className="flex flex-col items-start gap-4 border border-dashed border-line p-8">
-          <Placeholder>Policy not yet provided</Placeholder>
-          <p className="text-soft/80">This page will cover: {page.body}</p>
-          <p className="text-sm text-mute">
-            Until it’s published, email{" "}
-
-            <a href={`mailto:${store.email}`} className="break-all text-warm underline decoration-lime underline-offset-4">{store.email}</a>. {store.phoneLabel}:{" "}
-            <a href={store.phoneHref} className="text-warm underline decoration-lime underline-offset-4">{store.phone}</a>.
+        <div className="flex flex-col gap-4 text-[1.05rem] leading-relaxed text-soft/85">
+          {page.body.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
+        </div>
+        <div className="mt-10 flex flex-col gap-2 border-t border-line pt-8 text-sm text-mute">
+          <p>
+            Email:{" "}
+            <a href={`mailto:${store.email}`} className="break-all text-warm underline decoration-lime underline-offset-4">{store.email}</a>
+          </p>
+          <p>
+            {store.phoneLabel}:{" "}
+            <a href={store.phoneHref} className="text-warm underline decoration-lime underline-offset-4">{store.phone}</a>
           </p>
         </div>
       </section>

@@ -86,14 +86,14 @@ const hvWhey = {
   description: [
     // PLACEHOLDER copy — draft for the owner to edit. No claims beyond the label.
     "HV Nutrition’s own whey protein. One tub, one job: help you hit your daily protein with a scoop you actually look forward to.",
-    "The label lists 24g protein, 5.5g BCAAs and 4g glutamine. Full nutrition panel, ingredients and serving guidance will be published here once confirmed.",
+    "Each serving gives you 24g protein, 5.5g BCAAs and 4g glutamine — see the label on the pack for the full nutrition panel and serving guidance.",
   ],
   // From the packaging artwork.
   features: [
-    "100% Premium Whey Protein (as printed on pack)",
-    "24g protein (as printed on pack)",
-    "5.5g BCAAs (as printed on pack)",
-    "4g glutamine (as printed on pack)",
+    "100% Premium Whey Protein",
+    "24g protein per serving",
+    "5.5g BCAAs per serving",
+    "4g glutamine per serving",
     "Chocolate flavour",
     "Net wt. 1kg",
   ],
