@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import LabelNotice from "@/components/ui/LabelNotice";
 import { api } from "@/lib/api";
 
 const states = {
@@ -88,6 +89,7 @@ function VerificationResult({ token }) {
   return (
     <section className="shell pb-24">
       <div className="max-w-lg space-y-5 border border-line p-6">
+        <LabelNotice />
         {busy && <p role="status">Checking product code…</p>}
         {error && <p role="alert">{error}</p>}
         {result && (

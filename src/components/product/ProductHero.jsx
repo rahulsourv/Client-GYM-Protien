@@ -8,6 +8,7 @@ import { Mail } from "lucide-react";
 import VariantPicker from "./VariantPicker";
 import { isPhoto, PHOTO_BG } from "./ProductImage";
 import FssaiBadge from "@/components/ui/FssaiBadge";
+import LabelNotice from "@/components/ui/LabelNotice";
 import { availabilityLabel, formatPrice } from "@/lib/catalog";
 import { store } from "@/data/catalog";
 
@@ -117,6 +118,8 @@ export default function ProductHero({ product: p, brand, category, onSelectVaria
           </p>
           {p.listedMrp && <p className="mt-1 font-mono text-xs text-mute">Listed MRP {formatPrice(p.listedMrp)}</p>}
           {meta && <p className="mt-3 text-sm font-medium text-mute">{meta}</p>}
+
+          <LabelNotice className="mt-5" />
 
           {summary && (
             <p className="mt-5 max-w-md text-[0.98rem] font-medium leading-relaxed text-warm/90">

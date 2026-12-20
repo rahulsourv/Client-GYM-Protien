@@ -5,6 +5,7 @@ import { ShieldCheck, FileText, ExternalLink, Phone } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { setupReveals } from "@/components/motion/reveal";
 import { LinkButton } from "@/components/ui/Button";
+import LabelNotice from "@/components/ui/LabelNotice";
 import { store } from "@/data/catalog";
 import { VerificationForm } from "@/components/verified/ProductVerification";
 
@@ -48,6 +49,7 @@ export default function VerifiedView() {
     <div ref={root}>
       {/* ── Seal + number ─────────────────────────────────────── */}
       <section className="shell pb-16 md:pb-24">
+        <LabelNotice className="mb-6" />
         <div className="relative overflow-hidden border border-lime/40 bg-[radial-gradient(70%_120%_at_0%_0%,color-mix(in_srgb,var(--color-lime)_16%,transparent),transparent_70%)] p-6 md:p-12">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <Seal />

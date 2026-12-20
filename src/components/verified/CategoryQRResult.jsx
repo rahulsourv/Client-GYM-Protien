@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { CircleCheck } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
+import LabelNotice from "@/components/ui/LabelNotice";
 
 export default function CategoryQRResult({ name, href }) {
   const router = useRouter();
@@ -19,6 +20,7 @@ export default function CategoryQRResult({ name, href }) {
       <h1 id="category-qr-result" className="display max-w-3xl text-4xl leading-none sm:text-6xl">
         Authenticated HV Nutrition Product
       </h1>
+      <LabelNotice />
       <p className="text-soft">Official HV Nutrition category QR for <strong>{name}</strong>.</p>
       <p className="text-sm text-mute">Opening the category page shortly.</p>
       <LinkButton href={href}>Continue to category</LinkButton>
